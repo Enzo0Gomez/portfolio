@@ -133,14 +133,23 @@ export default function Gallery() {
                     </span>
                 </div>
 
-                <div ref={scrollContainerRef} className="-mx-6 overflow-x-auto px-6 pb-2 sm:-mx-10 sm:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" onScroll={handleScroll} aria-label="Experience photos">
-                    <div className="flex snap-x snap-mandatory gap-5">
-                        {galleryItems.map((item) => (
-                            <figure key={item.title} className="group w-[min(82vw,360px)] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-yellow-400/40">
-                                <div className="aspect-[4/3] overflow-hidden bg-[#151515]"><img src={item.image} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
-                                <figcaption className="p-5"><p className="mb-3 inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-yellow-400"><FontAwesomeIcon icon={faLayerGroup} />{item.category}</p><h2 className="mb-2 font-['Space_Grotesk'] text-xl font-bold text-white">{item.title}</h2><p className="text-sm leading-7 text-white/60">{item.caption}</p></figcaption>
-                            </figure>
-                        ))}
+                <div ref={scrollContainerRef} className="-mx-6 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-10 sm:px-10" onScroll={handleScroll} aria-label="Experience photos carousel" tabIndex={0}>
+                    <div className="flex snap-x snap-mandatory items-center gap-6 py-8">
+                        {galleryItems.map((item, index) => {
+                            const isRising = index % 2 === 0;
+                            return (
+                                <figure
+                                    key={item.title}
+                                    style={{
+                                        transform: `translateY(${isRising ? '-16px' : '16px'}) rotate(${isRising ? '-2deg' : '2deg'})`,
+                                    }}
+                                    className="group w-[min(82vw,360px)] shrink-0 snap-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-yellow-400/40"
+                                >
+                                    <div className="aspect-[4/3] overflow-hidden bg-[#151515]"><img src={item.image} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
+                                    <figcaption className="p-5"><p className="mb-3 inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-yellow-400"><FontAwesomeIcon icon={faLayerGroup} />{item.category}</p><h2 className="mb-2 font-['Space_Grotesk'] text-xl font-bold text-white">{item.title}</h2><p className="text-sm leading-7 text-white/60">{item.caption}</p></figcaption>
+                                </figure>
+                            );
+                        })}
                     </div>
                 </div>
                 <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Gallery scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(scrollProgress)}>
