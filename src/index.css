@@ -137,8 +137,120 @@ html.theme-light textarea::placeholder {
 
 html.theme-light .abstract-pattern {
     background-image:
-        radial-gradient(circle at 8% 14%, rgba(202, 138, 4, 0.14) 0, rgba(202, 138, 4, 0.05) 16%, transparent 34%),
+        radial-gradient(circle at 8% 14%, rgba(169, 27, 75, 0.14) 0, rgba(169, 27, 75, 0.05) 16%, transparent 34%),
         radial-gradient(circle at 92% 82%, rgba(255, 255, 255, 0.9) 0, transparent 30%),
         linear-gradient(135deg, transparent 0 46%, rgba(23, 23, 23, 0.035) 46% 47%, transparent 47% 100%),
-        linear-gradient(45deg, transparent 0 72%, rgba(202, 138, 4, 0.05) 72% 73%, transparent 73% 100%);
+        linear-gradient(45deg, transparent 0 72%, rgba(169, 27, 75, 0.05) 72% 73%, transparent 73% 100%);
+}
+
+/* Recolor yellow accent utilities only in light mode. */
+html.theme-light [class~="text-yellow-400"],
+html.theme-light [class~="hover:text-yellow-400"]:hover {
+    color: #A91B4B;
+}
+
+html.theme-light [class~="text-yellow-400/80"] {
+    color: rgba(169, 27, 75, 0.8);
+}
+
+html.theme-light [class~="text-yellow-400/85"] {
+    color: rgba(169, 27, 75, 0.85);
+}
+
+html.theme-light [class~="!text-yellow-400"] {
+    color: #A91B4B !important;
+}
+
+html.theme-light [class~="bg-yellow-400"],
+html.theme-light [class~="hover:bg-yellow-300"]:hover {
+    background-color: #A91B4B;
+}
+
+html.theme-light [class~="bg-yellow-400/10"] {
+    background-color: rgba(169, 27, 75, 0.1);
+}
+
+html.theme-light [class~="bg-yellow-400/[0.07]"] {
+    background-color: rgba(169, 27, 75, 0.07);
+}
+
+html.theme-light [class~="bg-yellow-400/[0.14]"] {
+    background-color: rgba(169, 27, 75, 0.14);
+}
+
+html.theme-light [class~="border-yellow-400/20"] {
+    border-color: rgba(169, 27, 75, 0.2);
+}
+
+html.theme-light [class~="hover:border-yellow-400/30"]:hover,
+html.theme-light [class~="border-yellow-400/30"] {
+    border-color: rgba(169, 27, 75, 0.3);
+}
+
+html.theme-light [class~="border-yellow-400/25"] {
+    border-color: rgba(169, 27, 75, 0.25);
+}
+
+html.theme-light [class~="border-yellow-400/40"],
+html.theme-light [class~="hover:border-yellow-400/40"]:hover {
+    border-color: rgba(169, 27, 75, 0.4);
+}
+
+html.theme-light [class~="border-yellow-400/45"],
+html.theme-light [class~="hover:border-yellow-400/45"]:hover {
+    border-color: rgba(169, 27, 75, 0.45);
+}
+
+html.theme-light [class~="border-yellow-400/50"],
+html.theme-light [class~="hover:border-yellow-400/50"]:hover {
+    border-color: rgba(169, 27, 75, 0.5);
+}
+
+html.theme-light [class~="border-yellow-400/60"],
+html.theme-light [class~="focus:border-yellow-400/60"]:focus {
+    border-color: rgba(169, 27, 75, 0.6);
+}
+
+html.theme-light [class~="ring-yellow-400"],
+html.theme-light [class~="focus:ring-yellow-400"]:focus,
+html.theme-light [class~="focus:ring-yellow-300"]:focus {
+    --tw-ring-color: #A91B4B;
+}
+
+html.theme-light [class~="focus:ring-yellow-400/20"]:focus {
+    --tw-ring-color: rgba(169, 27, 75, 0.2);
+}
+
+html.theme-light [class~="via-yellow-400/50"] {
+    --tw-gradient-via: rgba(169, 27, 75, 0.5);
+}
+
+html.theme-light [class~="via-yellow-400/25"] {
+    --tw-gradient-via: rgba(169, 27, 75, 0.25);
+}
+
+html.theme-light [class~="from-amber-400/20"] {
+    --tw-gradient-from: rgba(169, 27, 75, 0.2);
+}
+
+html.theme-light .swal2-confirm {
+    background-color: #A91B4B !important;
+}
+
+html.theme-light [class~="bg-yellow-400"] [class~="text-black"],
+html.theme-light [class~="bg-yellow-400"] [class~="hover:text-black"]:hover {
+    color: #F5F5F0;
+}
+
+html.theme-light [class~="bg-yellow-400"] [class~="text-black/80"] {
+    color: rgba(245, 245, 240, 0.8);
+}
+
+html.theme-light button[class~="bg-yellow-400"],
+html.theme-light a[class~="bg-yellow-400"] {
+    color: #F5F5F0;
+}
+
+html.theme-light button[class~="bg-yellow-400"][class~="disabled:text-white/40"]:disabled {
+    color: rgba(245, 245, 240, 0.4);
 }
